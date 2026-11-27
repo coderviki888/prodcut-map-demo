@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高月 · 商品地图原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>高月调味制品 · 商品地图<span class="tag" id="sampleTag">示例数据,非真实调研</span></h1>
+  <div class="sub">材料 × 产品形态 × 生产工艺:找空白点、匹配供应商、指导新品开发</div>
+</header>
+<nav>
+  <button data-tab="map">商品地图</button>
+  <button data-tab="cube">3D 立体图</button>
+  <button data-tab="entry">快速录入</button>
+  <button data-tab="report">分析报表</button>
+  <button data-tab="sup">供应商库</button>
+</nav>
+<main>
+  <section id="tab-map">
+    <div class="bar">
+      <div class="grp"><b>视图</b><span id="modes"></span></div>
+      <div class="grp"><b>工艺轴(第三维)</b><span id="procs"></span></div>
+      <div class="grp"><b>风味</b><span id="flavs"></span></div>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h3 id="mxTitle">材料 × 产品形态</h3>
+          <table class="mx" id="mx"></table>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>市场空白机会(热度高,但还没有供应商)</h3>
+          <div id="opps"></div>
+        </div>
+      </div>
+      <aside class="card side">
+        <h3 id="sideTitle">点击格子下钻</h3>
+        <div id="side"><div class="empty">第一级:材料。第二级:产品形态。第三级:供应商明细。</div></div>
+      </aside>
+    </div>
+  </section>
+  <section id="tab-cube" class="hide"></section>
+  <section id="tab-entry" class="hide"></section>
+  <section id="tab-report" class="hide"></section>
+  <section id="tab-sup" class="hide">
+    <div class="bar">
+      <div class="grp"><b>材料</b><span id="fMat"></span></div>
+      <div class="grp"><b>状态</b><span id="fSt"></span></div>
+    </div>
+    <div class="card"><table class="tb" id="tb"></table></div>
+  </section>
+</main>
+<div id="tip" class="tip hide"></div>
+<div id="toast" class="toast hide"></div>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="entry.js"></script>
+<script src="cube.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
